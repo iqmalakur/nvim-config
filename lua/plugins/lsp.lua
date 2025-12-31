@@ -1,7 +1,12 @@
 -- lsp
 local go = "gopls"
 local lua = "lua_ls"
-local ts = "tsserver"
+
+local capabilities = vim.lsp.protocol.make_client_capabilities()
+local ok, cmp = pcall(require, "cmp_nvim_lsp")
+if ok then
+  capabilities = cmp.default_capabilities(capabilities)
+end
 
 return {
   {
@@ -13,6 +18,7 @@ return {
     dependencies = {
       "williamboman/mason.nvim",
       "neovim/nvim-lspconfig",
+      "hrsh7th/cmp-nvim-lsp",
     },
     config = function()
       require("mason-lspconfig").setup({
@@ -22,19 +28,17 @@ return {
         },
       })
 
-      vim.lsp.config(go, {})
+      -- Go
+      vim.lsp.config(go, {
+        capabilities = capabilities,
+      })
       vim.lsp.enable(go)
 
-      vim.lsp.config(lua, {})
-      vim.lsp.enable(lua)
-
-      -- vim.lsp.config("tsserver", {})
-      vim.lsp.config("tsserver", {
-        root_dir = function(fname)
-          return vim.fs.find({ "package.json", "tsconfig.json", ".git" }, { upward = true, path = fname })[1]
-        end,
+      -- Lua
+      vim.lsp.config(lua, {
+        capabilities = capabilities,
       })
-      vim.lsp.enable("tsserver")
+      vim.lsp.enable(lua)
     end,
   }
 }
