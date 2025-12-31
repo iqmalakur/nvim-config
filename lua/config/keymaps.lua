@@ -5,6 +5,7 @@ keymap.set("n", "<leader>t", "<cmd>terminal<CR>")
 
 -- nvim-tree
 keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<CR>")
+keymap.set("n", "<leader>E", "<cmd>NvimTreeFocus<CR>")
 
 -- buffer
 keymap.set("n", "<leader>bn", "<cmd>bn<CR>")
