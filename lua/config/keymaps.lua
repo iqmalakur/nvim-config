@@ -51,3 +51,7 @@ end, { noremap = true, silent = true })
 keymap.set("n", "gt", function()
   require(telescope).lsp_type_definitions()
 end, { noremap = true, silent = true })
+
+-- refactor
+keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "Rename symbol" })
+keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "Code action" })
