@@ -1,5 +1,11 @@
 local keymap = vim.keymap
 
+-- basic
+keymap.set("n", "<leader>w", "<cmd>w<CR>")
+keymap.set("n", "<leader>q", "<cmd>q<CR>")
+keymap.set("n", "<leader>Q", "<cmd>q!<CR>")
+keymap.set("n", "<leader>ZZ", "<cmd>wq<CR>")
+
 -- terminal
 keymap.set("n", "<leader>t", "<cmd>terminal<CR>")
 
