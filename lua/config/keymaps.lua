@@ -5,6 +5,8 @@ keymap.set("n", "<leader>w", "<cmd>w<CR>")
 keymap.set("n", "<leader>q", "<cmd>q<CR>")
 keymap.set("n", "<leader>Q", "<cmd>q!<CR>")
 keymap.set("n", "<leader>ZZ", "<cmd>wq<CR>")
+keymap.set("n", "<leader>r", "<cmd>set relativenumber<CR>")
+keymap.set("n", "<leader>R", "<cmd>set norelativenumber<CR>")
 
 -- terminal
 keymap.set("n", "<leader>t", "<cmd>terminal<CR>")
@@ -49,4 +51,3 @@ end, { noremap = true, silent = true })
 keymap.set("n", "gt", function()
   require(telescope).lsp_type_definitions()
 end, { noremap = true, silent = true })
-
